@@ -9,19 +9,18 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-
-    <!-- রুম জয়েন করার স্ক্রিন -->
+    <!-- রুম জয়েন করার স্ক্রিন -->
     <div id="login-container" class="card">
         <h2>Secure P2P Chat</h2>
-        <p>রেজিস্ট্রেশন ছাড়া নিরাপদ চ্যাট। যেকোনো গোপন নম্বর বা টেক্সট ব্যবহার করুন।</p>
+        <p>রেজিস্ট্রেশন ছাড়া নিরাপদ চ্যাট। যেকোনো গোপন নম্বর বা টেক্সট ব্যবহার করুন।</p>
         <input type="text" id="room-input" placeholder="Enter Custom Room ID / IP...">
+        <input type="text" id="nickname-input" maxlength="20" placeholder="Optional Name (blank = User 1, 2...)">
         <button onclick="startChat()" class="card-btn">Start Chat</button>
     </div>
 
     <!-- চ্যাট করার স্ক্রিন -->
     <div id="chat-container" class="chat-app hidden">
-        
-        <!-- হেডার: শুধু ব্যাক বাটন আর আইপি নম্বর থাকবে -->
+        <!-- হেডার -->
         <div class="chat-header">
             <div class="header-left">
                 <button onclick="leaveChat()" class="back-btn"><i class="fas fa-arrow-left"></i></button>
@@ -29,19 +28,50 @@
                     <span id="room-display"></span>
                 </div>
             </div>
+            <span id="my-user-badge" class="my-user-badge"></span>
         </div>
+
+        <!-- ইন-অ্যাপ নোটিফিকেশন ব্যানার -->
+        <div id="in-app-alert" class="in-app-alert hidden"></div>
 
         <!-- চ্যাট বডি -->
         <div id="chat-box" class="chat-body">
             <div id="connection-status" class="status">Waiting for other party to join...</div>
         </div>
 
-        <!-- ফুটার: ইনপুট এরিয়া এবং পেপার-প্লেন বাটন -->
-        <div class="chat-footer">
-            <div class="chat-input-area">
-                <input type="text" id="message-input" placeholder="Message..." onkeypress="handleKeyPress(event)">
+        <!-- টাইপিং ইন্ডিকেটর -->
+        <div id="typing-indicator" class="typing-indicator hidden"></div>
+
+        <!-- রিপ্লাই প্রিভিউ বার -->
+        <div id="reply-preview-bar" class="reply-preview-bar hidden">
+            <div class="reply-preview-content">
+                <span class="reply-preview-label">Replying to</span>
+                <span id="reply-preview-text" class="reply-preview-text"></span>
             </div>
-            <button onclick="sendMessage()" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+            <button type="button" onclick="clearReplyTarget()" class="cancel-reply-btn" title="Cancel reply">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- ছবির প্রিভিউ বার -->
+        <div id="image-preview-bar" class="image-preview-bar hidden">
+            <img id="image-preview-img" src="" alt="Preview">
+            <span id="image-preview-name"></span>
+            <button type="button" onclick="clearSelectedImage()" class="cancel-img-btn" title="Remove image">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- ফুটার -->
+        <div class="chat-footer">
+            <input type="file" id="image-input" accept="image/*" hidden onchange="handleImageSelect(event)">
+            <button type="button" onclick="document.getElementById('image-input').click()" class="attach-btn" title="Send Image">
+                <i class="fas fa-image"></i>
+            </button>
+            <div class="chat-input-area">
+                <input type="text" id="message-input" placeholder="Message..." oninput="handleTypingInput()" onkeypress="handleKeyPress(event)">
+            </div>
+            <button type="button" onclick="sendMessage()" class="send-btn"><i class="fas fa-paper-plane"></i></button>
         </div>
     </div>
 

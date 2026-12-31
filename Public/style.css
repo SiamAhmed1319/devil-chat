@@ -16,21 +16,30 @@ body {
     overflow: hidden;
 }
 
-/* লগইন স্ক্রিনের জন্য স্টাইল */
 .card {
     background: #1e293b;
     width: 90%;
     max-width: 450px;
     border-radius: 12px;
     padding: 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     text-align: center;
 }
 
-.hidden { display: none !important; }
+.hidden {
+    display: none !important;
+}
 
-h2 { margin-bottom: 10px; color: #38bdf8; }
-p { font-size: 14px; color: #94a3b8; margin-bottom: 20px; }
+h2 {
+    margin-bottom: 10px;
+    color: #38bdf8;
+}
+
+p {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
 
 input[type="text"] {
     width: 100%;
@@ -56,7 +65,6 @@ input[type="text"] {
     cursor: pointer;
 }
 
-/* --- মেসেঞ্জার UI চ্যাট স্ক্রিন --- */
 .chat-app {
     height: 100vh;
     width: 100%;
@@ -65,7 +73,6 @@ input[type="text"] {
     background-color: #000000;
 }
 
-/* হেডার স্টাইল */
 .chat-header {
     height: 56px;
     display: flex;
@@ -105,11 +112,39 @@ input[type="text"] {
     font-weight: 600;
 }
 
-/* চ্যাট বডি */
+.my-user-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+    background-color: rgba(15, 23, 42, 0.85);
+}
+
+.in-app-alert {
+    position: fixed;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #38bdf8;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    z-index: 20;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    max-width: 90%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .chat-body {
     flex: 1;
     overflow-y: auto;
-    padding: 72px 16px 72px 16px;
+    padding: 72px 16px 80px 16px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -129,11 +164,10 @@ input[type="text"] {
 }
 
 .status.disconnected {
-    color: #ef4444; /* চমৎকার লাল কালার */
+    color: #ef4444;
     font-weight: bold;
 }
 
-/* মেসেজ বাবল */
 .msg {
     max-width: 75%;
     padding: 8px 12px;
@@ -158,7 +192,186 @@ input[type="text"] {
     border-top-left-radius: 4px;
 }
 
-/* ফুটার স্টাইল */
+.msg-sender-tag {
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    letter-spacing: 0.2px;
+}
+
+.chat-image {
+    max-width: 220px;
+    max-height: 220px;
+    border-radius: 12px;
+    display: block;
+    cursor: pointer;
+}
+
+.img-caption {
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+.reply-quote {
+    background-color: rgba(0, 0, 0, 0.25);
+    border-left: 3px solid #38bdf8;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #e2e8f0;
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.msg-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+    justify-content: flex-end;
+}
+
+.msg-action-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 11px;
+    cursor: pointer;
+    padding: 2px 4px;
+}
+
+.msg-action-btn:hover {
+    color: #ffffff;
+}
+
+.msg-action-btn.delete-btn:hover {
+    color: #fca5a5;
+}
+
+.msg-status {
+    display: block;
+    font-size: 11px;
+    margin-top: 4px;
+    text-align: right;
+    opacity: 0.85;
+}
+
+.msg-status.status-sent {
+    color: #e2e8f0;
+}
+
+.msg-status.status-delivered {
+    color: #bae6fd;
+}
+
+.msg-status.status-seen {
+    color: #4ade80;
+    font-weight: 600;
+}
+
+.msg.msg-deleted {
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.deleted-label {
+    font-size: 13px;
+    color: #e2e8f0;
+}
+
+.typing-indicator {
+    padding: 4px 16px 8px 16px;
+    font-size: 12px;
+    color: #38bdf8;
+    font-style: italic;
+    background-color: #000000;
+}
+
+.reply-preview-bar {
+    position: fixed;
+    bottom: 60px;
+    left: 0;
+    width: 100%;
+    background-color: #0f172a;
+    border-top: 1px solid #334155;
+    border-left: 4px solid #38bdf8;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 12;
+}
+
+.reply-preview-content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.reply-preview-label {
+    font-size: 11px;
+    color: #38bdf8;
+    font-weight: 600;
+}
+
+.reply-preview-text {
+    font-size: 13px;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cancel-reply-btn {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+.image-preview-bar {
+    position: fixed;
+    bottom: 60px;
+    left: 0;
+    width: 100%;
+    background-color: #111827;
+    border-top: 1px solid #333333;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 12;
+}
+
+.image-preview-bar img {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+#image-preview-name {
+    flex: 1;
+    font-size: 13px;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cancel-img-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
 .chat-footer {
     height: 60px;
     display: flex;
@@ -173,7 +386,22 @@ input[type="text"] {
     z-index: 10;
 }
 
-/* ইনপুট ক্যাপসুল বক্স */
+.attach-btn {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 6px 10px 6px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.attach-btn:hover {
+    color: #38bdf8;
+}
+
 .chat-input-area {
     flex: 1;
     display: flex;
@@ -186,7 +414,6 @@ input[type="text"] {
     overflow: hidden;
 }
 
-/* ইনপুট টেক্সট বক্স (লেখাকে একদম মাঝে রাখার জন্য ফিক্সড কোড) */
 .chat-input-area input {
     width: 100%;
     height: 100%;
@@ -198,14 +425,13 @@ input[type="text"] {
     padding: 0;
     margin: 0;
     display: block;
-    line-height: 40px; /* ইনপুট বক্সের হাইটের সমান করা হলো যেন লেখা একদম মাঝখানে থাকে */
+    line-height: 40px;
 }
 
 .chat-input-area input::placeholder {
     color: #999999;
 }
 
-/* সেন্ড বাটন */
 .send-btn {
     background: none;
     border: none;
