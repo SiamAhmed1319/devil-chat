@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Instant Secure Chat</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
@@ -11,11 +11,15 @@
 <body>
     <!-- রুম জয়েন করার স্ক্রিন -->
     <div id="login-container" class="card">
-        <h2>Secure P2P Chat</h2>
+        <h2>Secure Room Chat</h2>
         <p>রেজিস্ট্রেশন ছাড়া নিরাপদ চ্যাট। যেকোনো গোপন নম্বর বা টেক্সট ব্যবহার করুন।</p>
         <input type="text" id="room-input" placeholder="Enter Custom Room ID / IP...">
         <input type="text" id="nickname-input" maxlength="20" placeholder="Optional Name (blank = User 1, 2...)">
-        <button onclick="startChat()" class="card-btn">Start Chat</button>
+        <button type="button" onclick="startChat()" class="card-btn">Start Chat</button>
+        <div id="waiting-approval-box" class="waiting-box hidden">
+            <span id="waiting-approval-text">Waiting for approval...</span>
+            <button type="button" onclick="cancelJoinRequest()" class="cancel-wait-btn">Cancel</button>
+        </div>
     </div>
 
     <!-- চ্যাট করার স্ক্রিন -->
@@ -23,12 +27,41 @@
         <!-- হেডার -->
         <div class="chat-header">
             <div class="header-left">
-                <button onclick="leaveChat()" class="back-btn"><i class="fas fa-arrow-left"></i></button>
+                <button type="button" onclick="leaveChat()" class="back-btn" title="Leave room">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
                 <div class="header-profile">
                     <span id="room-display"></span>
+                    <span id="room-lock-badge" class="room-lock-badge">Locked</span>
                 </div>
             </div>
-            <span id="my-user-badge" class="my-user-badge"></span>
+            <div class="header-right">
+                <button type="button" id="online-count-badge" class="online-count-badge" onclick="toggleOnlineUsersPopover(event)" title="Show online users">1 online</button>
+                <span id="my-user-badge" class="my-user-badge"></span>
+            </div>
+        </div>
+
+        <!-- অনলাইন ইউজার পপওভার -->
+        <div id="online-users-popover" class="online-users-popover hidden" onclick="event.stopPropagation()">
+            <div class="online-popover-header">
+                <span>Online in Room</span>
+                <button type="button" onclick="closeOnlineUsersPopover()" class="popover-close-btn" title="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <ul id="online-users-list" class="online-users-list"></ul>
+        </div>
+
+        <!-- জয়েন রিকোয়েস্ট নোটিফিকেশন ব্যানার -->
+        <div id="join-request-banner" class="join-request-banner hidden">
+            <div class="join-request-info">
+                <i class="fas fa-user-lock"></i>
+                <span id="join-request-text">Someone wants to join</span>
+            </div>
+            <div class="join-request-actions">
+                <button type="button" id="approve-join-btn" class="approve-btn">Approve</button>
+                <button type="button" id="disapprove-join-btn" class="disapprove-btn">Disapprove</button>
+            </div>
         </div>
 
         <!-- ইন-অ্যাপ নোটিফিকেশন ব্যানার -->
@@ -71,7 +104,27 @@
             <div class="chat-input-area">
                 <input type="text" id="message-input" placeholder="Message..." oninput="handleTypingInput()" onkeypress="handleKeyPress(event)">
             </div>
-            <button type="button" onclick="sendMessage()" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+            <button type="button" onclick="sendMessage()" class="send-btn" title="Send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- ইমেজ প্রিভিউ ও ডাউনলোড Modal -->
+    <div id="image-modal" class="image-modal hidden" onclick="closeImageModal(event)">
+        <div class="image-modal-card" onclick="event.stopPropagation()">
+            <div class="image-modal-header">
+                <span id="image-modal-title">Image Preview</span>
+                <div class="image-modal-actions">
+                    <a id="image-download-link" href="#" download="chat-image.png" class="modal-download-btn">
+                        <i class="fas fa-download"></i> Download
+                    </a>
+                    <button type="button" onclick="closeImageModal()" class="modal-close-btn" title="Close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="image-modal-body">
+                <img id="image-modal-img" src="" alt="Full preview">
+            </div>
         </div>
     </div>
 
